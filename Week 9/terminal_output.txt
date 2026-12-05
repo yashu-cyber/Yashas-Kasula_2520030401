@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3634.45it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+BERT: tokens=['[CLS]', 'the', 'cat', 'sat', 'on', 'the', 'mat', 'because', 'it', 'was', 'tired', '.', '[SEP]']  attn shape=(12, 12, 13, 13)
+  mass above diagonal: 0.5712
+  mean attention to first token per layer: [0.176 0.396 0.369 0.287 0.054 0.042 0.043 0.032 0.043 0.073 0.111 0.037]
+  it -> [CLS]           0.027
+  it -> the             0.077
+  it -> cat             0.156
+  it -> sat             0.083
+  it -> on              0.051
+  it -> the             0.032
+  it -> mat             0.033
+  it -> because         0.156
+  it -> it              0.033
+  it -> was             0.016
+  it -> tired           0.017
+  it -> .               0.008
+  it -> [SEP]           0.310
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 4178.49it/s]
+GPT-2: tokens=['<|endoftext|>', 'The', 'cat', 'sat', 'on', 'the', 'mat', 'because', 'it', 'was', 'tired', '.']  attn shape=(12, 12, 12, 12)
+  mass above diagonal: 0.0000
+  mean attention to first token per layer: [0.366 0.489 0.417 0.61  0.607 0.731 0.726 0.817 0.767 0.835 0.853 0.709]
+  it -> <|endoftext|>   0.201
+  it -> The             0.060
+  it -> cat             0.052
+  it -> sat             0.412
+  it -> on              0.042
+  it -> the             0.029
+  it -> mat             0.026
+  it -> because         0.132
+  it -> it              0.045
+  it -> was             0.000
+  it -> tired           0.000
+  it -> .               0.000
+Saved figures to ./outputs
