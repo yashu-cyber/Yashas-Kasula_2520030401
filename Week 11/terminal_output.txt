@@ -1,0 +1,20 @@
+$ python "/content/Week 11/sweep.py"
+Initializing EvalKit on: cpu
+Starting experimental sweep...
+Executing Config: Greedy
+Executing Config: Temp_0.3
+Executing Config: Temp_1.2
+Executing Config: Temp_1.2_TopK_10
+Executing Config: Temp_1.2_TopP_0.9
+Saved raw sweep records to sweep_raw.csv.
+Saved summary metrics to sweep_summary.csv.
+Saved visualization to pass_rate.png.
+
+$ python "/content/Week 11/review.py"
+=== SWEEP RESULTS SUMMARY ===
+      config_name  total_evaluated  passes  fails  pass_rate
+           Greedy                5       5      0   1.000000
+         Temp_0.3               15      15      0   1.000000
+         Temp_1.2               15      15      0   1.000000
+ Temp_1.2_TopK_10               15      15      0   1.000000
+Temp_1.2_TopP_0.9               15      13      2   0.866667

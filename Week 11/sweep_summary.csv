@@ -1,0 +1,6 @@
+config_name,total_evaluated,passes,fails,pass_rate
+Greedy,5,5,0,1.0
+Temp_0.3,15,15,0,1.0
+Temp_1.2,15,15,0,1.0
+Temp_1.2_TopK_10,15,15,0,1.0
+Temp_1.2_TopP_0.9,15,13,2,0.8666666666666667

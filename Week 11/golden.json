@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "question": "Explain what prime numbers are in one short sentence.",
+    "reference_answer": "A prime number is a whole number greater than 1 whose only divisors are 1 and itself."
+  },
+  {
+    "id": 2,
+    "question": "Translate 'Good morning' into French.",
+    "reference_answer": "Bonjour"
+  },
+  {
+    "id": 3,
+    "question": "Solve the equation: 2x + 5 = 15.",
+    "reference_answer": "x = 5"
+  },
+  {
+    "id": 4,
+    "question": "What is the capital city of Japan?",
+    "reference_answer": "Tokyo"
+  },
+  {
+    "id": 5,
+    "question": "Name the largest ocean on Earth.",
+    "reference_answer": "Pacific Ocean"
+  }
+]

@@ -1,0 +1,8 @@
+transformers>=4.37.0
+torch
+accelerate
+fastapi
+uvicorn
+jinja2
+pandas
+matplotlib
