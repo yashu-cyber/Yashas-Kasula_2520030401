@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exp 10 · Transformer Model Comparison</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 30px; background-color: #f4f6f9; color: #333; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; color: #34495e; }
+        input[type="text"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+        button { padding: 12px 20px; font-size: 15px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-right: 10px; }
+        button:hover { background-color: #2980b9; }
+        #goldenBtn { background-color: #2ecc71; }
+        #goldenBtn:hover { background-color: #27ae60; }
+        .result-card { background: #fdfefe; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-top: 15px; }
+        .model-header { font-weight: bold; font-size: 16px; margin-bottom: 8px; border-bottom: 2px solid #edf2f7; padding-bottom: 5px; display: flex; justify-content: space-between; }
+        .execution-time { font-size: 12px; color: #7f8c8d; }
+        .badge-bert { color: #8e44ad; }
+        .badge-gpt2 { color: #d35400; }
+        .badge-flan { color: #16a085; }
+        .table-container { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
+        th { background-color: #f7fafc; color: #4a5568; }
+        .hit-true { background-color: #def7ec; color: #03543f; font-weight: bold; }
+        .hit-false { background-color: #fde8e8; color: #9b1c1c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Comparison of Transformer Models (BERT, DistilGPT-2, Flan-T5)</h1>
+        
+        <div class="form-group">
+            <label for="context">Context (Optional):</label>
+            <textarea id="context" rows="2" placeholder="E.g., A stack is a linear data structure."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="bert_text">BERT Masked Sentence (Must include [MASK]):</label>
+            <input type="text" id="bert_text" value="The data structure that uses LIFO order is a [MASK].">
+        </div>
+        
+        <div class="form-group">
+            <label for="text">GPT-2 & Flan-T5 Sentence Starter / Question:</label>
+            <input type="text" id="text" value="Which data structure uses LIFO order?">
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <button id="compareBtn" onclick="runCompare()">Compare Models</button>
+            <button id="goldenBtn" onclick="runGolden()">Run Golden Test Suite</button>
+        </div>
+
+        <div id="outputSection" style="margin-top: 30px;"></div>
+    </div>
+
+    <script>
+        async function runCompare() {
+            const outDiv = document.getElementById('outputSection');
+            outDiv.innerHTML = '<h3>Processing comparison request...</h3>';
+            
+            const body = {
+                context: document.getElementById('context').value,
+                bert_text: document.getElementById('bert_text').value,
+                text: document.getElementById('text').value
+            };
+
+            try {
+                const response = await fetch('/compare', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await response.json();
+                
+                let html = '<h2>Comparison Results</h2>';
+                
+                // BERT Output
+                html += `<div class="result-card">
+                    <div class="model-header badge-bert">
+                        <span>BERT (fill-mask)</span>
+                        <span class="execution-time">Time: ${data.bert_ms} ms</span>
+                    </div>
+                    <p><strong>Input:</strong> ${data.inputs.bert}</p>
+                    <p><strong>Top Predictions:</strong></p>
+                    <ul>
+                        ${data.bert.map(item => `<li><code>${item.token}</code> (probability: ${item.p})</li>`).join('')}
+                    </ul>
+                </div>`;
+                
+                // GPT-2 Output
+                html += `<div class="result-card">
+                    <div class="model-header badge-gpt2">
+                        <span>DistilGPT-2 (text-generation)</span>
+                        <span class="execution-time">Time: ${data.gpt2_ms} ms</span>
+                    </div>
+                    <p><strong>Input:</strong> ${data.inputs.gpt2}</p>
+                    <p><strong>Generated Text:</strong> <code>${data.gpt2}</code></p>
+                </div>`;
+                
+                // Flan-T5 Output
+                html += `<div class="result-card">
+                    <div class="model-header badge-flan">
+                        <span>Flan-T5-Small (text2text-generation)</span>
+                        <span class="execution-time">Time: ${data.flan_ms} ms</span>
+                    </div>
+                    <p><strong>Input:</strong> ${data.inputs.flan}</p>
+                    <p><strong>Generated Response:</strong> <code>${data.flan}</code></p>
+                </div>`;
+                
+                outDiv.innerHTML = html;
+            } catch (err) {
+                outDiv.innerHTML = `<p style="color: red;">Error: ${err.message}</p>`;
+            }
+        }
+
+        async function runGolden() {
+            const outDiv = document.getElementById('outputSection');
+            outDiv.innerHTML = '<h3>Running Golden Test Suite (5 Evaluation Cases)...</h3>';
+            
+            try {
+                const response = await fetch('/golden');
+                const data = await response.json();
+                
+                let html = `<h2>Golden Suite Scores</h2>
+                <p><strong>Total Cases:</strong> ${data.total}</p>
+                <p><strong>Accuracy Scores:</strong></p>
+                <ul>
+                    <li>BERT: <b>${data.score.bert}/${data.total}</b></li>
+                    <li>DistilGPT-2: <b>${data.score.gpt2}/${data.total}</b></li>
+                    <li>Flan-T5: <b>${data.score.flan}/${data.total}</b></li>
+                </ul>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Expected</th>
+                                <th>BERT (cloze)</th>
+                                <th>GPT-2 (stem)</th>
+                                <th>Flan-T5</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.rows.map(row => `
+                                <tr>
+                                    <td>${row.question}</td>
+                                    <td><code>${row.expected}</code></td>
+                                    <td class="${row.hits.bert ? 'hit-true' : 'hit-false'}">${row.bert}</td>
+                                    <td class="${row.hits.gpt2 ? 'hit-true' : 'hit-false'}">${row.gpt2}</td>
+                                    <td class="${row.hits.flan ? 'hit-true' : 'hit-false'}">${row.flan}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+                
+                outDiv.innerHTML = html;
+            } catch (err) {
+                outDiv.innerHTML = `<p style="color: red;">Error: ${err.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

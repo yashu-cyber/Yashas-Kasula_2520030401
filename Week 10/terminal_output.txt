@@ -1,0 +1,99 @@
+=== COMPARE ENDPOINT OUTPUT ===
+{
+  "inputs": {
+    "bert": "A stack is a linear data structure. The data structure that uses LIFO order is a [MASK].",
+    "gpt2": "A stack is a linear data structure. Question: Which data structure uses LIFO order?\nAnswer:",
+    "flan": "Context: A stack is a linear data structure.\nQuestion: Which data structure uses LIFO order?"
+  },
+  "bert": [
+    {
+      "token": "stack",
+      "p": 0.961
+    },
+    {
+      "token": "list",
+      "p": 0.006
+    },
+    {
+      "token": "heap",
+      "p": 0.004
+    }
+  ],
+  "bert_ms": 3565,
+  "gpt2": "LIFO is a linear data structure. Question: Which data structure uses LIFO order?\nAnswer: LIF",
+  "gpt2_ms": 1360,
+  "flan": "stack",
+  "flan_ms": 133
+}
+
+=== GOLDEN ENDPOINT OUTPUT ===
+{
+  "rows": [
+    {
+      "question": "Which data structure uses LIFO order?",
+      "expected": "stack",
+      "bert": "database",
+      "gpt2": "bit",
+      "flan": "sys",
+      "hits": {
+        "bert": false,
+        "gpt2": false,
+        "flan": false
+      }
+    },
+    {
+      "question": "Which data structure uses FIFO order?",
+      "expected": "queue",
+      "bert": "database",
+      "gpt2": "bit",
+      "flan": "advance",
+      "hits": {
+        "bert": false,
+        "gpt2": false,
+        "flan": false
+      }
+    },
+    {
+      "question": "Which search halves a sorted array at every step?",
+      "expected": "binary",
+      "bert": "a",
+      "gpt2": "the",
+      "flan": "sorted",
+      "hits": {
+        "bert": false,
+        "gpt2": false,
+        "flan": false
+      }
+    },
+    {
+      "question": "Which graph traversal uses a queue?",
+      "expected": "breadth",
+      "bert": "breadth",
+      "gpt2": "a",
+      "flan": "sys",
+      "hits": {
+        "bert": true,
+        "gpt2": false,
+        "flan": false
+      }
+    },
+    {
+      "question": "A function that calls itself is called what?",
+      "expected": "recursive",
+      "bert": "call",
+      "gpt2": "function",
+      "flan": "a",
+      "hits": {
+        "bert": false,
+        "gpt2": false,
+        "flan": false
+      }
+    }
+  ],
+  "score": {
+    "bert": 1,
+    "gpt2": 0,
+    "flan": 0
+  },
+  "total": 5
+}
