@@ -1,0 +1,8 @@
+Title: Fine-Tuning vs Retrieval-Augmented Generation
+Course Module: Week 13 — Choosing Between Parametric Adaptation and Non-Parametric Memory
+
+When adapting a pretrained LLM to domain-specific course material, engineers weigh fine-tuning against Retrieval-Augmented Generation (RAG). Supervised Fine-Tuning (SFT) or parameter-efficient LoRA updates model weights to internalize domain style, formatting, or specialized tasks, but requires curated training pairs, GPU compute, and full retraining whenever facts change.
+
+RAG leaves model weights frozen and stores knowledge in an external, editable document index. Updating a syllabus or correcting a formula takes seconds by re-indexing a single file, and retrieved snippets provide transparent source attribution.
+
+In practice, the two approaches are complementary: fine-tuning teaches *how* to reason or format responses, while dense or hybrid retrieval supplies *what* up-to-date facts the model should ground its answer upon.

@@ -1,0 +1,8 @@
+Title: Sentence Transformers and Bi-Encoder Semantic Search
+Course Module: Week 13 — Dense Retrieval with all-MiniLM-L6-v2
+
+Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-pair datasets. Unlike standard BERT, which requires passing a query and document pair jointly through cross-attention at steep O(N) cost per query, a bi-encoder maps every document independently into a fixed-size vector offline.
+
+Models such as all-MiniLM-L6-v2 apply mean pooling over contextual token hidden states followed by L2 normalization, producing lightweight 384-dimensional embeddings that execute smoothly on CPU or Apple Silicon laptops.
+
+At query time, only the user's query needs a single forward pass; cosine similarity (dot product) against the precomputed document matrix retrieves semantically aligned passages in milliseconds. Because vectors encode meaning rather than exact surface words, Sentence Transformers excel at paraphrased student questions and conceptual queries.

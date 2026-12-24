@@ -1,0 +1,11 @@
+Title: Tokenization and Subword Segmentation Algorithms
+Course Module: Week 4 & Week 6 — BPE, WordPiece, and SentencePiece
+
+Language models do not read raw characters or whole sentences directly; instead, a tokenizer splits input text into discrete units called tokens, each mapped to an integer token ID in a fixed vocabulary. Word-level vocabularies fail on rare or unseen words, whereas character-level sequences grow prohibitively long. Subword algorithms solve both problems by decomposing unfamiliar words into frequent smaller chunks.
+
+Three major subword tokenizers dominate modern NLP:
+1. Byte Pair Encoding (BPE), used by GPT-2, iteratively merges the most frequent adjacent byte or symbol pairs in a training corpus.
+2. WordPiece, used by BERT and Multilingual BERT, selects subword merges that maximize the likelihood of the training data, prefixing continuation pieces with "##".
+3. SentencePiece, used in XLM-RoBERTa and T5, trains directly on raw Unicode text without requiring whitespace pre-tokenization and supports both BPE and Unigram language model segmentation.
+
+Tokenization efficiency varies sharply across scripts. Because English text dominates many tokenizer training corpora, a sentence in Telugu or Hindi often yields a much higher token-to-word ratio than its English equivalent, directly increasing context consumption and API cost.

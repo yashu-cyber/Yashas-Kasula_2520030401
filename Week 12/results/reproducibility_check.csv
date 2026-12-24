@@ -1,0 +1,67 @@
+config_name,prompt_id,seed,exact_match,run1_preview,run2_preview
+greedy,P01,42,True,creating a new language model that is compatible with the current language model,creating a new language model that is compatible with the current language model
+greedy,P05,42,True,"the more data you have, the more likely you are to get a good result.
+
+The probl","the more data you have, the more likely you are to get a good result.
+
+The probl"
+greedy,P09,42,True,"began to explore the crater's surface.
+
+The rover's first mission was to explore","began to explore the crater's surface.
+
+The rover's first mission was to explore"
+temp_0.3,P01,42,True,"creating a new language model.
+
+The language model is a set of language objects ","creating a new language model.
+
+The language model is a set of language objects "
+temp_0.3,P05,42,True,"the more data you have, the more likely you are to get random results. In fact, ","the more data you have, the more likely you are to get random results. In fact, "
+temp_0.3,P09,42,True,"began to investigate the lunar surface.
+
+The rover, which was launched from Cape","began to investigate the lunar surface.
+
+The rover, which was launched from Cape"
+temp_0.7,P01,42,True,"translating and generating a large number of dependencies for each parameter, i.","translating and generating a large number of dependencies for each parameter, i."
+temp_0.7,P05,42,True,"higher bound values are caused by less dependencies on computation resources, i.","higher bound values are caused by less dependencies on computation resources, i."
+temp_0.7,P09,42,True,"made a first step toward the Moon.
+
+The mission is the first step toward a much ","made a first step toward the Moon.
+
+The mission is the first step toward a much "
+temp_1.2,P01,42,True,solidifying objects to create new Int dependencies more quickly: injections to i,solidifying objects to create new Int dependencies more quickly: injections to i
+temp_1.2,P05,42,True,higher bound values work better at generating dependencies more fit to pass-thro,higher bound values work better at generating dependencies more fit to pass-thro
+temp_1.2,P09,42,True,solidified into a furnace. Within minutes more lunar particulate matter engulfed,solidified into a furnace. Within minutes more lunar particulate matter engulfed
+top_k_40,P01,42,True,"translating and generating a large scale database of the data (e.g., a database ","translating and generating a large scale database of the data (e.g., a database "
+top_k_40,P05,42,True,data structure does not necessarily have to be the same for all possible decodin,data structure does not necessarily have to be the same for all possible decodin
+top_k_40,P09,42,True,"made a gentle chug.
+
+The lunar rover, which landed one month ago, was set to tak","made a gentle chug.
+
+The lunar rover, which landed one month ago, was set to tak"
+top_p_0.9,P01,42,True,"translating bound objects to newly allocated stores.
+
+Will, in practice, prevent","translating bound objects to newly allocated stores.
+
+Will, in practice, prevent"
+top_p_0.9,P05,42,True,"higher bound values are caused by less dependencies on computation resources, i.","higher bound values are caused by less dependencies on computation resources, i."
+top_p_0.9,P09,42,True,"made a first step into the lunar rover.
+
+The team accomplished what once again w","made a first step into the lunar rover.
+
+The team accomplished what once again w"
+combo_t0.7_k50_p0.9,P01,42,True,"translating and parsing a large number of languages into smaller, less-expensive","translating and parsing a large number of languages into smaller, less-expensive"
+combo_t0.7_k50_p0.9,P05,42,True,"you can't rely on the number of possible possible outputs, which means you can't","you can't rely on the number of possible possible outputs, which means you can't"
+combo_t0.7_k50_p0.9,P09,42,True,"made a gentle descent into the crater.
+
+The mission is the first of its kind to ","made a gentle descent into the crater.
+
+The mission is the first of its kind to "
+combo_t0.7_k50_p0.9_rp1.15,P01,42,True,"translating and parsing a JSON response into smaller formats.
+, which means that","translating and parsing a JSON response into smaller formats.
+, which means that"
+combo_t0.7_k50_p0.9_rp1.15,P05,42,True,"you can't rely on the number of possible choices to generate a model.
+A good exa","you can't rely on the number of possible choices to generate a model.
+A good exa"
+combo_t0.7_k50_p0.9_rp1.15,P09,42,True,"made a gentle descent into Martian soil.
+, which is about 3 kilometers from its ","made a gentle descent into Martian soil.
+, which is about 3 kilometers from its "

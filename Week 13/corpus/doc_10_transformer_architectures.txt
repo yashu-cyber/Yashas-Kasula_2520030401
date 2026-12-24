@@ -1,0 +1,7 @@
+Title: Encoder, Decoder, and Encoder-Decoder Transformer Families
+Course Module: Week 10 — BERT, DistilGPT-2, and Flan-T5 Comparison
+
+Transformer models fall into three primary architectural families, each suited to different NLP tasks:
+1. Encoder-only models (e.g., BERT) use bidirectional self-attention and are pretrained with Masked Language Modeling (predicting [MASK] tokens). They excel at classification, cloze completion, and producing rich contextual embeddings.
+2. Decoder-only models (e.g., GPT-2, DistilGPT-2, Llama) use causal self-attention and next-token prediction. They naturally handle open-ended generation, completion from a prompt stem, and instruction following.
+3. Encoder-decoder (Seq2Seq) models (e.g., Flan-T5) encode an entire input prompt bidirectionally and then autoregressively generate an output sequence conditioned on the encoder via cross-attention. Instruction-tuned seq2seq models perform reliably on zero-shot question answering, summarization, and translation.

@@ -1,0 +1,8 @@
+Title: Scaled Dot-Product Attention and Multi-Head Attention
+Course Module: Week 8 — Attention Mathematics and Causal Masking
+
+Scaled dot-product attention maps a Query matrix Q, a Key matrix K, and a Value matrix V to a weighted sum of values. Compatibility scores are computed as Q K^T / sqrt(d_k), where dividing by the square root of the key dimension d_k prevents dot products from growing large in magnitude and pushing softmax into regions with vanishing gradients.
+
+In autoregressive decoders, a causal upper-triangular mask replaces future positions (above the main diagonal) with negative infinity before softmax. After softmax, those masked entries become zero, guaranteeing that token t attends only to positions <= t and never leaks future context.
+
+Multi-head attention projects the input into h separate lower-dimensional Q, K, and V subspaces in parallel. Each head learns distinct syntactic or semantic relationships—such as pronoun coreference or local adjacency—before their outputs are concatenated and passed through a final linear output projection W_O.

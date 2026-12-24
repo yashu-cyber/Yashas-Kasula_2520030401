@@ -1,0 +1,9 @@
+Title: Token Economics, API Pricing, and Rate-Limit Budgeting
+Course Module: Week 3 & Week 5 — Cost Modeling and Capacity Planning
+
+Commercial LLM APIs bill separately for input tokens (system instructions, retrieved context, and user prompts) and output tokens (model-generated completions), usually quoted per million tokens. Output tokens typically cost more per token than input tokens because autoregressive decoding requires sequential forward passes with key-value caching.
+
+Total daily API expenditure is computed as:
+  Daily Cost = (Daily Input Tokens * Input Rate + Daily Output Tokens * Output Rate) / 1,000,000
+
+Beyond financial budgets, production services must respect provider throughput quotas measured in Requests Per Minute (RPM) and Tokens Per Minute (TPM). To prevent throttling during traffic bursts, engineers apply a safety margin (such as 20%) over peak request volume when provisioning capacity or implementing request queuing and caching. Monitoring token ratios and prompt lengths helps teams prevent unexpected bill spikes.

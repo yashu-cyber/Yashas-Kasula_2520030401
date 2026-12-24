@@ -1,0 +1,10 @@
+Category,Method,Queries,P@1,P@3,R@3,MRR,Avg_Latency_ms
+exact_keyword,BM25,5,1.0,0.3333,1.0,1.0,0.097
+exact_keyword,Sentence Transformers,5,1.0,0.3333,1.0,1.0,5.156
+exact_keyword,TF-IDF,5,1.0,0.3333,1.0,1.0,0.9152
+multi_document,BM25,4,1.0,0.5833,0.875,1.0,0.1035
+multi_document,Sentence Transformers,4,1.0,0.6667,1.0,1.0,4.7345
+multi_document,TF-IDF,4,1.0,0.6667,1.0,1.0,0.7777
+semantic_paraphrase,BM25,6,0.8333,0.2778,0.8333,0.8572,0.1058
+semantic_paraphrase,Sentence Transformers,6,0.5,0.2222,0.6667,0.6405,5.0737
+semantic_paraphrase,TF-IDF,6,0.8333,0.2778,0.8333,0.8572,0.813

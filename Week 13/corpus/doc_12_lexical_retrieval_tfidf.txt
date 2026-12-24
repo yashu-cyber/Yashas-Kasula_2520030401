@@ -1,0 +1,8 @@
+Title: Sparse Lexical Retrieval with TF-IDF
+Course Module: Week 13 — Term Frequency–Inverse Document Frequency
+
+TF-IDF (Term Frequency–Inverse Document Frequency) is a classic bag-of-words statistical weighting scheme for keyword-based information retrieval. Term Frequency (TF) measures how often a word appears inside a given document, while Inverse Document Frequency (IDF = log(N / df_t)) downweights common terms like "the" or "model" that appear across nearly every document and boosts rare, discriminative terms.
+
+Each document and query is represented as a high-dimensional sparse vector over the corpus vocabulary, and relevance is scored using cosine similarity between the L2-normalized query and document TF-IDF vectors.
+
+TF-IDF is fast, interpretable, and requires zero neural inference. Its main limitation is vocabulary mismatch: because matching relies strictly on exact surface tokens (or n-grams), TF-IDF struggles when a user query uses synonyms, paraphrases, or conceptual descriptions that do not share exact keywords with the target document.

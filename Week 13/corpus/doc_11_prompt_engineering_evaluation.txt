@@ -1,0 +1,8 @@
+Title: Golden Question Sets and Automated Prompt Evaluation
+Course Module: Week 6 & Week 12 — Benchmarking LLM Outputs
+
+Evaluating generative models reliably requires a reproducible benchmark rather than ad-hoc manual testing. A golden question set pairs curated prompts with reference answers, expected keywords, and task categories—such as factual technical recall, analytical reasoning, and creative continuation.
+
+During baseline evaluation, models are typically queried with temperature set to 0 so outputs remain deterministic across runs. Responses can be scored automatically using expected keyword coverage, regular-expression checks, or semantic similarity against reference answers, producing structured CSV logs with PASS or REVIEW status flags.
+
+Tracking accuracy alongside latency and token count reveals how different prompt templates or model sizes trade off factual precision against speed.

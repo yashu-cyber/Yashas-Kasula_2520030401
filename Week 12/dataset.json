@@ -1,0 +1,98 @@
+[
+  {
+    "id": "P01",
+    "category": "factual_technical",
+    "prompt": "Tokenization in large language models is the process of",
+    "expected_keywords": ["text", "tokens", "units", "split", "words"],
+    "reference_answer": "splitting input text into smaller units called tokens such as words, subwords, or characters for model processing.",
+    "source": "Adapted from Week 6 golden_set.json (Q001)"
+  },
+  {
+    "id": "P02",
+    "category": "factual_technical",
+    "prompt": "In computer science, a stack is a linear data structure that follows",
+    "expected_keywords": ["last", "first", "lifo", "order", "top"],
+    "reference_answer": "the Last-In, First-Out (LIFO) order where elements are pushed onto and popped from the top of the stack.",
+    "source": "Adapted from Week 10 golden DSA test"
+  },
+  {
+    "id": "P03",
+    "category": "factual_technical",
+    "prompt": "Binary search finds a target element in a sorted array by repeatedly",
+    "expected_keywords": ["half", "middle", "sorted", "compare", "search"],
+    "reference_answer": "dividing the search interval in half and comparing the middle element with the target value.",
+    "source": "Adapted from Week 10 golden DSA test"
+  },
+  {
+    "id": "P04",
+    "category": "factual_technical",
+    "prompt": "Greedy decoding in autoregressive text generation works by selecting",
+    "expected_keywords": ["highest", "probability", "next", "token", "step"],
+    "reference_answer": "the next token with the highest probability at every generation step.",
+    "source": "Adapted from Week 6 golden_set.json (Q018)"
+  },
+  {
+    "id": "P05",
+    "category": "analytical_reasoning",
+    "prompt": "The main trade-off between greedy decoding and random sampling in language models is that",
+    "expected_keywords": ["deterministic", "repetition", "diversity", "probability", "random"],
+    "reference_answer": "greedy decoding is deterministic and consistent but prone to repetition, while sampling increases diversity with higher variance.",
+    "source": "Week 12 experimental design"
+  },
+  {
+    "id": "P06",
+    "category": "analytical_reasoning",
+    "prompt": "Caching frequently queried database results in memory improves application latency because",
+    "expected_keywords": ["memory", "faster", "disk", "database", "time"],
+    "reference_answer": "reading from memory is much faster than hitting disk storage or recomputing complex database queries.",
+    "source": "Week 12 engineering prompt"
+  },
+  {
+    "id": "P07",
+    "category": "analytical_reasoning",
+    "prompt": "Automated unit testing helps software engineering teams maintain code quality by",
+    "expected_keywords": ["bugs", "changes", "verify", "test", "code"],
+    "reference_answer": "catching bugs early and verifying that functions behave as expected after code changes.",
+    "source": "Week 12 engineering prompt"
+  },
+  {
+    "id": "P08",
+    "category": "analytical_reasoning",
+    "prompt": "When running a language model locally on a laptop instead of a cloud GPU, engineers must balance",
+    "expected_keywords": ["memory", "speed", "size", "performance", "quality"],
+    "reference_answer": "model size, memory footprint, generation speed, and output quality under local hardware constraints.",
+    "source": "Week 12 engineering prompt"
+  },
+  {
+    "id": "P09",
+    "category": "creative_continuation",
+    "prompt": "The small autonomous rover rolled onto the edge of the lunar crater and",
+    "expected_keywords": ["surface", "dust", "crater", "light", "camera"],
+    "reference_answer": "scanned the shadowed crater floor with its cameras as fine lunar dust settled around its wheels.",
+    "source": "Week 12 creative prompt"
+  },
+  {
+    "id": "P10",
+    "category": "creative_continuation",
+    "prompt": "Rain tapped steadily against the laboratory window as the researcher stared at the",
+    "expected_keywords": ["screen", "data", "results", "light", "night"],
+    "reference_answer": "glowing monitor, checking the final experimental data late into the night.",
+    "source": "Week 12 creative prompt"
+  },
+  {
+    "id": "P11",
+    "category": "creative_continuation",
+    "prompt": "Three practical habits for writing clean, maintainable Python code are:\n1.",
+    "expected_keywords": ["functions", "names", "tests", "comments", "read"],
+    "reference_answer": "Use clear variable and function names. 2. Keep functions focused and modular. 3. Write automated tests and concise docstrings.",
+    "source": "Week 12 structured list prompt"
+  },
+  {
+    "id": "P12",
+    "category": "creative_continuation",
+    "prompt": "In the year 2140, the orbital library above Mars opened its doors for the first time,",
+    "expected_keywords": ["archive", "mars", "human", "books", "orbit"],
+    "reference_answer": "welcoming colonists and researchers to an orbital archive of preserved human science and literature.",
+    "source": "Week 12 creative prompt"
+  }
+]

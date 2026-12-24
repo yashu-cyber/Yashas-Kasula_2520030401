@@ -1,0 +1,9 @@
+Title: Dense Embeddings and Vector Similarity Spaces
+Course Module: Week 6 & Week 13 — Continuous Representations and Cosine Similarity
+
+While a token ID is merely an arbitrary integer index in a vocabulary table, an embedding is a learned, dense floating-point vector that encodes semantic and syntactic properties in continuous space. Similar words, phrases, or sentences map to nearby coordinates even when they share few exact characters.
+
+To compare two embedding vectors u and v, retrieval systems commonly compute cosine similarity:
+  cos(u, v) = (u . v) / (||u|| * ||v||)
+
+When vectors are L2-normalized to unit length, cosine similarity reduces to a fast dot product ranging from -1 to +1. Unlike sparse bag-of-words vectors—which have one dimension per vocabulary term and remain orthogonal whenever words do not match—dense embeddings capture synonyms, paraphrases, and conceptual relatedness across compact dimensions such as 384 or 768.

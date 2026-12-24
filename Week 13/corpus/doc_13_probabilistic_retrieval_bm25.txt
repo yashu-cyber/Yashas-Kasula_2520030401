@@ -1,0 +1,8 @@
+Title: Probabilistic Lexical Retrieval with Okapi BM25
+Course Module: Week 13 — BM25 Saturation and Length Normalization
+
+Okapi BM25 is an industry-standard probabilistic ranking function that improves substantially over raw TF-IDF for full-text search. Rather than letting term frequency grow linearly without bound, BM25 applies diminishing-returns saturation controlled by hyperparameter k1 (typically 1.2 to 2.0): seeing a keyword 20 times in a document does not make it 20 times more relevant than seeing it twice.
+
+BM25 also introduces explicit document length normalization via hyperparameter b (typically 0.75), comparing each document's length against the average corpus document length. This prevents long, verbose lecture notes from unfairly dominating short, focused definitions simply because they contain more total words.
+
+Like TF-IDF, BM25 relies on exact lexical overlap (after tokenization and optional stopword removal), making it very strong for acronyms, error codes, and exact technical terms, yet vulnerable to semantic paraphrase gaps.

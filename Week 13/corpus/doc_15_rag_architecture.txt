@@ -1,0 +1,10 @@
+Title: Retrieval-Augmented Generation (RAG) Pipelines
+Course Module: Week 13 — Grounding LLMs with Retrieved Course Context
+
+Large language models store knowledge implicitly inside static weights, causing hallucinations on niche, private, or recently updated material such as university lecture notes. Retrieval-Augmented Generation (RAG) solves this by combining a fast retriever with an LLM generator at inference time.
+
+A standard RAG pipeline consists of two stages:
+1. Offline Indexing: Course documents are split into coherent chunks, indexed using sparse methods (BM25/TF-IDF), dense embeddings (Sentence Transformers), or hybrid fusion, and stored in an index.
+2. Online Retrieval & Generation: Given a user question, the retriever fetches the top-K most relevant passages, inserts them into the prompt context window, and instructs the LLM to synthesize an answer grounded strictly in the retrieved evidence with citations.
+
+High retrieval recall and ranking precision at small K (such as K=1 or K=3) directly determine whether the downstream LLM receives the facts it needs to answer accurately.

@@ -1,0 +1,10 @@
+Title: Autoregressive Generation and Decoding Strategies
+Course Module: Week 6 & Week 7 — Next-Token Probabilities, Temperature, Top-k, and Top-p
+
+Autoregressive language models generate text one token at a time, conditioning each prediction on all previously generated tokens. At each step, the final hidden state projects to vocabulary-sized logits, which softmax converts into a probability distribution summing to one over all candidate tokens.
+
+Decoding strategies control how the next token is chosen from this distribution:
+- Greedy decoding deterministically selects the single highest-probability token at every step. It is reproducible and factual, but prone to repetitive loops in open-ended prose.
+- Temperature scaling divides logits by T before softmax: values below 1.0 sharpen the distribution toward high-probability tokens, while values above 1.0 flatten it to encourage diversity.
+- Top-k sampling restricts selection to the k most probable tokens and renormalizes.
+- Top-p (nucleus) sampling chooses from the smallest set of top tokens whose cumulative probability meets or exceeds threshold p, dynamically adapting candidate pool size to model confidence.

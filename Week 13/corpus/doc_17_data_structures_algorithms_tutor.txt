@@ -1,0 +1,9 @@
+Title: Foundational Data Structures and Algorithms Reference
+Course Module: Week 10 — Stack, Queue, Binary Search, BFS, and Recursion
+
+In the Week 10 DSA tutor practical, Transformer families are tested on fundamental computer science concepts:
+- Stack: A linear data structure operating in Last-In, First-Out (LIFO) order, where push and pop occur at the top end.
+- Queue: A linear data structure operating in First-In, First-Out (FIFO) order, commonly used to schedule tasks and explore graphs level by level.
+- Binary Search: An O(log n) search algorithm on a sorted array that compares the middle element with the target and halves the remaining search interval at each step.
+- Breadth-First Search (BFS): A graph traversal algorithm that visits all neighbors at the current depth before moving deeper, implemented using a FIFO queue.
+- Recursion: A problem-solving technique in which a function invokes itself on smaller subproblems until reaching a base case.

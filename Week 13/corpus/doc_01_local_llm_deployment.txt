@@ -1,0 +1,8 @@
+Title: Local LLM Deployment and Laptop Hardware Trade-offs
+Course Module: Week 1 & Week 12 — Local Inference with Ollama
+
+Running large language models locally on consumer laptops such as Apple Silicon machines with 16 GB unified memory avoids recurring cloud API fees and keeps sensitive data on-device. Tools such as Ollama package model weights, quantization metadata, and an HTTP inference server into a single workflow, allowing developers to serve compact models like Llama 3.2 (1B or 3B) via a local REST endpoint or Python client.
+
+When deploying models on constrained laptop memory instead of dedicated cloud GPUs, engineers must balance model size, RAM footprint, token generation latency, and reasoning quality. Quantization—compressing 16-bit floating-point weights down to 4-bit integers—cuts memory requirements roughly fourfold, enabling smooth local execution at the expense of minor perplexity increases.
+
+Local inference eliminates network round-trip overhead and removes external rate limits, making it well suited for offline labs, privacy-sensitive student experiments, and reproducible classroom evaluations. However, smaller local models typically exhibit narrower factual recall and weaker multi-step reasoning than frontier cloud-hosted models.

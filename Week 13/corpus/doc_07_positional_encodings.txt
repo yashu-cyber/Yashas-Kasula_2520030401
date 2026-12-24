@@ -1,0 +1,9 @@
+Title: Positional Encodings and Rotary Position Embeddings (RoPE)
+Course Module: Week 6 — Preserving Sequence Order in Transformers
+
+Self-attention computes pairwise interactions across all tokens simultaneously without recurrence or convolution, making a pure Transformer layer permutation-equivariant. Without explicit sequence-order signals, the model cannot distinguish "dog bites man" from "man bites dog" because both contain identical token sets.
+
+To inject sequence order, Transformers add or apply positional encodings:
+1. Sinusoidal positional encodings (Vaswani et al., 2017) assign each position deterministic sine and cosine waves across geometric wavelengths, allowing the model to represent relative offsets as linear transformations.
+2. Learned absolute positional embeddings train a lookup vector per position index up to a fixed maximum context window.
+3. Rotary Positional Embeddings (RoPE), widely adopted in modern models like Llama, encode relative token distances directly inside attention by rotating Query and Key vectors in 2D subspaces according to token position, supporting smooth length extrapolation.

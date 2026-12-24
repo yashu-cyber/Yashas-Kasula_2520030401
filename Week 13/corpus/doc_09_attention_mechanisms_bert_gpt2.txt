@@ -1,0 +1,8 @@
+Title: Bidirectional vs Causal Attention and Attention Sinks
+Course Module: Week 9 — Visualizing BERT and GPT-2 Attention Patterns
+
+Inspecting attention matrices across Transformer architectures reveals stark structural differences between encoder and decoder models. In bidirectional encoders such as BERT, every token attends across both past and future context, placing substantial attention mass above the main diagonal of the attention matrix.
+
+In contrast, causal decoders such as GPT-2 enforce autoregressive masking so that mass above the diagonal is strictly 0.0000. When resolving pronouns like "it" in "The cat sat on the mat because it was tired", specific intermediate-layer heads exhibit strong links back to antecedents ("cat") while zeroing out future words.
+
+Empirical visualization also uncovers "attention sinks": models consistently allocate a surprisingly large share of attention weight to the very first sequence token ([CLS] in BERT or <|endoftext|> in GPT-2), even when that token carries no lexical content. Because softmax weights must sum to one, the model uses the initial token as a default sink when a head has no strong target elsewhere in the sentence.

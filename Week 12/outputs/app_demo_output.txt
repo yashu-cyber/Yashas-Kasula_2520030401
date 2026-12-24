@@ -1,0 +1,41 @@
+========================================================================
+WEEK 12 APPLICATION DEMO — RELEASE v0.2 (ADR-001 DEFAULTS)
+Default Profile: top_p_0.9 | Model: openai-community/gpt2 | Seed: 42
+========================================================================
+
+[Prompt 1] Tokenization in large language models is the process of
+  v0.2 (top_p_0.9) | latency=3441.22 ms | distinct2=1.0 | rep3=0.0 | loop=False
+    -> translating bound objects to newly allocated stores.
+
+Will, in practice, prevent repetition of these happens. The ES6 type system allows you to create an object with a time interval of arbitrarily long libraries long enough for global initialization, then simply record it and apply this update. How can this be accomplished
+  v0.1 (greedy)   | latency=1912.95 ms | distinct2=0.6154 | rep3=0.2941 | loop=True
+    -> creating a new language model that is compatible with the current language model.
+
+The language model is a set of rules that are used to define the language model. The rules are defined in the language model. The rules are applied to the language model. The rules are applied to the language model.
+
+[Prompt 2] The small autonomous rover rolled onto the edge of the lunar crater and
+  v0.2 (top_p_0.9) | latency=1691.31 ms | distinct2=1.0 | rep3=0.0 | loop=False
+    -> made a first step into the lunar rover.
+
+The team accomplished what once again would have been considered an impossibility: They could send back photos of an American lunar surface and ground. They had to do it by using a car. The car had no human presence and had been cleaned. The man
+  v0.1 (greedy)   | latency=1094.76 ms | distinct2=0.6957 | rep3=0.2667 | loop=True
+    -> began to explore the crater's surface.
+
+The rover's first mission was to explore the crater's surface, but it was too late. The rover had already reached the surface and was now in the process of exploring the crater's surface.
+
+The rover's first mission was to explore the
+
+[Prompt 3] Three practical habits for writing clean, maintainable Python code are:
+1.
+  v0.2 (top_p_0.9) | latency=1376.02 ms | distinct2=1.0 | rep3=0.0 | loop=False
+    -> Don't throw a BS Request in your response.
+2. Understand what's happening in the response.
+3. Stay informed about what you're doing and what you need to do to go faster.
+Some of these practices are simply histical or can only be applied with a B (
+  v0.1 (greedy)   | latency=1079.56 ms | distinct2=0.4483 | rep3=0.4286 | loop=True
+    -> Don't use the "clean" keyword.
+2. Don't use the "clean" keyword.
+3. Don't use the "clean" keyword.
+4. Don't use the "clean" keyword.
+5. Don't use the "clean" keyword.
+6.

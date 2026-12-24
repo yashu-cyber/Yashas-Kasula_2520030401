@@ -1,0 +1,232 @@
+========================================================================
+WEEK 13: EMBEDDINGS LAB — SENTENCE TRANSFORMERS vs TF-IDF vs BM25
+========================================================================
+Corpus documents : 18
+Benchmark queries: 15
+Dense model      : sentence-transformers/all-MiniLM-L6-v2
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7529.78it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+--- Overall Benchmark Summary ---
+               Method  Queries    P@1    P@3  P@5    R@1    R@3    R@5    MRR  Avg_First_Rank  Avg_Query_Latency_ms  Index_Time_ms
+Sentence Transformers       15 0.8000 0.3778 0.24 0.6667 0.8667 0.9333 0.8562            1.73                20.980        3173.95
+               TF-IDF       15 0.9333 0.4000 0.24 0.8000 0.9333 0.9333 0.9429            1.40                 2.109          15.94
+                 BM25       15 0.9333 0.3778 0.24 0.8000 0.9000 0.9333 0.9429            1.40                 0.208           2.12
+
+--- Breakdown by Query Category ---
+           Category                Method  Queries    P@1    P@3    R@3    MRR  Avg_Latency_ms
+      exact_keyword                  BM25        5 1.0000 0.3333 1.0000 1.0000          0.1776
+      exact_keyword Sentence Transformers        5 1.0000 0.3333 1.0000 1.0000         17.9798
+      exact_keyword                TF-IDF        5 1.0000 0.3333 1.0000 1.0000          2.3950
+     multi_document                  BM25        4 1.0000 0.5833 0.8750 1.0000          0.2755
+     multi_document Sentence Transformers        4 1.0000 0.6667 1.0000 1.0000         25.8012
+     multi_document                TF-IDF        4 1.0000 0.6667 1.0000 1.0000          1.6512
+semantic_paraphrase                  BM25        6 0.8333 0.2778 0.8333 0.8572          0.1887
+semantic_paraphrase Sentence Transformers        6 0.5000 0.2222 0.6667 0.6405         20.2668
+semantic_paraphrase                TF-IDF        6 0.8333 0.2778 0.8333 0.8572          2.1768
+
+--- Pairwise Ranking Agreement ---
+                           Pair  Top1_Agreement_Rate  Mean_Top3_Jaccard
+Sentence Transformers vs TF-IDF               0.6667             0.4467
+  Sentence Transformers vs BM25               0.6000             0.4267
+                 TF-IDF vs BM25               0.9333             0.7467
+
+--- Sample Per-Query Top-1 & First-Relevant Rank Comparison ---
+Query_ID            Category                Method                                   Top_1_Doc  First_Relevant_Rank  Reciprocal_Rank
+     Q01       exact_keyword Sentence Transformers     doc_13_probabilistic_retrieval_bm25.txt                    1           1.0000
+     Q01       exact_keyword                TF-IDF     doc_13_probabilistic_retrieval_bm25.txt                    1           1.0000
+     Q01       exact_keyword                  BM25     doc_13_probabilistic_retrieval_bm25.txt                    1           1.0000
+     Q02       exact_keyword Sentence Transformers            doc_03_tokenization_subwords.txt                    1           1.0000
+     Q02       exact_keyword                TF-IDF            doc_03_tokenization_subwords.txt                    1           1.0000
+     Q02       exact_keyword                  BM25            doc_03_tokenization_subwords.txt                    1           1.0000
+     Q03       exact_keyword Sentence Transformers          doc_04_token_economics_budgets.txt                    1           1.0000
+     Q03       exact_keyword                TF-IDF          doc_04_token_economics_budgets.txt                    1           1.0000
+     Q03       exact_keyword                  BM25          doc_04_token_economics_budgets.txt                    1           1.0000
+     Q04       exact_keyword Sentence Transformers     doc_08_scaled_dot_product_attention.txt                    1           1.0000
+     Q04       exact_keyword                TF-IDF     doc_08_scaled_dot_product_attention.txt                    1           1.0000
+     Q04       exact_keyword                  BM25     doc_08_scaled_dot_product_attention.txt                    1           1.0000
+     Q05       exact_keyword Sentence Transformers     doc_16_retrieval_evaluation_metrics.txt                    1           1.0000
+     Q05       exact_keyword                TF-IDF     doc_16_retrieval_evaluation_metrics.txt                    1           1.0000
+     Q05       exact_keyword                  BM25     doc_16_retrieval_evaluation_metrics.txt                    1           1.0000
+     Q06 semantic_paraphrase Sentence Transformers            doc_03_tokenization_subwords.txt                    1           1.0000
+     Q06 semantic_paraphrase                TF-IDF            doc_03_tokenization_subwords.txt                    1           1.0000
+     Q06 semantic_paraphrase                  BM25            doc_03_tokenization_subwords.txt                    1           1.0000
+     Q07 semantic_paraphrase Sentence Transformers   doc_09_attention_mechanisms_bert_gpt2.txt                    1           1.0000
+     Q07 semantic_paraphrase                TF-IDF doc_14_sentence_transformers_biencoders.txt                    7           0.1429
+     Q07 semantic_paraphrase                  BM25 doc_14_sentence_transformers_biencoders.txt                    7           0.1429
+     Q08 semantic_paraphrase Sentence Transformers    doc_11_prompt_engineering_evaluation.txt                    7           0.1429
+     Q08 semantic_paraphrase                TF-IDF                 doc_15_rag_architecture.txt                    1           1.0000
+     Q08 semantic_paraphrase                  BM25                 doc_15_rag_architecture.txt                    1           1.0000
+     Q09 semantic_paraphrase Sentence Transformers     doc_08_scaled_dot_product_attention.txt                    5           0.2000
+     Q09 semantic_paraphrase                TF-IDF             doc_07_positional_encodings.txt                    1           1.0000
+     Q09 semantic_paraphrase                  BM25             doc_07_positional_encodings.txt                    1           1.0000
+     Q10 semantic_paraphrase Sentence Transformers             doc_01_local_llm_deployment.txt                    1           1.0000
+     Q10 semantic_paraphrase                TF-IDF             doc_01_local_llm_deployment.txt                    1           1.0000
+     Q10 semantic_paraphrase                  BM25             doc_01_local_llm_deployment.txt                    1           1.0000
+     Q11 semantic_paraphrase Sentence Transformers     doc_13_probabilistic_retrieval_bm25.txt                    2           0.5000
+     Q11 semantic_paraphrase                TF-IDF          doc_12_lexical_retrieval_tfidf.txt                    1           1.0000
+     Q11 semantic_paraphrase                  BM25          doc_12_lexical_retrieval_tfidf.txt                    1           1.0000
+     Q12      multi_document Sentence Transformers        doc_10_transformer_architectures.txt                    1           1.0000
+     Q12      multi_document                TF-IDF        doc_10_transformer_architectures.txt                    1           1.0000
+     Q12      multi_document                  BM25   doc_09_attention_mechanisms_bert_gpt2.txt                    1           1.0000
+     Q13      multi_document Sentence Transformers          doc_06_embeddings_vector_space.txt                    1           1.0000
+     Q13      multi_document                TF-IDF          doc_06_embeddings_vector_space.txt                    1           1.0000
+     Q13      multi_document                  BM25          doc_06_embeddings_vector_space.txt                    1           1.0000
+     Q14      multi_document Sentence Transformers    doc_11_prompt_engineering_evaluation.txt                    1           1.0000
+     Q14      multi_document                TF-IDF    doc_11_prompt_engineering_evaluation.txt                    1           1.0000
+     Q14      multi_document                  BM25    doc_11_prompt_engineering_evaluation.txt                    1           1.0000
+     Q15      multi_document Sentence Transformers          doc_04_token_economics_budgets.txt                    1           1.0000
+     Q15      multi_document                TF-IDF             doc_01_local_llm_deployment.txt                    1           1.0000
+     Q15      multi_document                  BM25             doc_01_local_llm_deployment.txt                    1           1.0000
+
+Saved files:
+  - results/comparison.csv
+  - results/per_query_results.csv
+  - results/category_breakdown.csv
+  - results/charts/metrics_comparison.png
+  - results/charts/category_mrr_comparison.png
+  - results/charts/latency_vs_mrr_tradeoff.png
+  - results/charts/rank_heatmap_comparison.png
+
+
+Loaded 18 course documents from corpus/
+Initializing retrievers (dense model: sentence-transformers/all-MiniLM-L6-v2)...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8040.60it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Ready!
+  - Sentence Transformers  index/load time: 2543.0 ms
+  - TF-IDF                 index/load time: 15.9 ms
+  - BM25                   index/load time: 2.7 ms
+
+==============================================================================
+QUERY: Why do Transformers put unusually high focus on the opening token even when it lacks meaning?
+==============================================================================
+
+[Sentence Transformers] (top-3, query latency: 18.96 ms)
+------------------------------------------------------------------------------
+  #1 | doc_09_attention_mechanisms_bert_gpt2.txt | score=0.4298
+       Title  : Bidirectional vs Causal Attention and Attention Sinks
+       Preview: Inspecting attention matrices across Transformer architectures reveals stark structural differences between encoder and decoder models. In bidirectional enco...
+  #2 | doc_07_positional_encodings.txt | score=0.3462
+       Title  : Positional Encodings and Rotary Position Embeddings (RoPE)
+       Preview: Self-attention computes pairwise interactions across all tokens simultaneously without recurrence or convolution, making a pure Transformer layer permutation...
+  #3 | doc_14_sentence_transformers_biencoders.txt | score=0.3241
+       Title  : Sentence Transformers and Bi-Encoder Semantic Search
+       Preview: Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-p...
+
+[TF-IDF] (top-3, query latency: 1.50 ms)
+------------------------------------------------------------------------------
+  #1 | doc_14_sentence_transformers_biencoders.txt | score=0.1142
+       Title  : Sentence Transformers and Bi-Encoder Semantic Search
+       Preview: Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-p...
+  #2 | doc_07_positional_encodings.txt | score=0.0626
+       Title  : Positional Encodings and Rotary Position Embeddings (RoPE)
+       Preview: Self-attention computes pairwise interactions across all tokens simultaneously without recurrence or convolution, making a pure Transformer layer permutation...
+  #3 | doc_15_rag_architecture.txt | score=0.0543
+       Title  : Retrieval-Augmented Generation (RAG) Pipelines
+       Preview: Large language models store knowledge implicitly inside static weights, causing hallucinations on niche, private, or recently updated material such as univer...
+
+[BM25] (top-3, query latency: 0.15 ms)
+------------------------------------------------------------------------------
+  #1 | doc_14_sentence_transformers_biencoders.txt | score=5.4440
+       Title  : Sentence Transformers and Bi-Encoder Semantic Search
+       Preview: Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-p...
+  #2 | doc_07_positional_encodings.txt | score=2.9975
+       Title  : Positional Encodings and Rotary Position Embeddings (RoPE)
+       Preview: Self-attention computes pairwise interactions across all tokens simultaneously without recurrence or convolution, making a pure Transformer layer permutation...
+  #3 | doc_15_rag_architecture.txt | score=2.6333
+       Title  : Retrieval-Augmented Generation (RAG) Pipelines
+       Preview: Large language models store knowledge implicitly inside static weights, causing hallucinations on niche, private, or recently updated material such as univer...
+
+Top-1 Summary: Sentence Transformers: doc_09_attention_mechanisms_bert_gpt2.txt | TF-IDF: doc_14_sentence_transformers_biencoders.txt | BM25: doc_14_sentence_transformers_biencoders.txt
+
+==============================================================================
+QUERY: Okapi BM25 k1 saturation and document length normalization b
+==============================================================================
+
+[Sentence Transformers] (top-3, query latency: 17.92 ms)
+------------------------------------------------------------------------------
+  #1 | doc_13_probabilistic_retrieval_bm25.txt | score=0.5853
+       Title  : Probabilistic Lexical Retrieval with Okapi BM25
+       Preview: Okapi BM25 is an industry-standard probabilistic ranking function that improves substantially over raw TF-IDF for full-text search. Rather than letting term...
+  #2 | doc_14_sentence_transformers_biencoders.txt | score=0.2862
+       Title  : Sentence Transformers and Bi-Encoder Semantic Search
+       Preview: Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-p...
+  #3 | doc_18_fine_tuning_vs_rag.txt | score=0.2627
+       Title  : Fine-Tuning vs Retrieval-Augmented Generation
+       Preview: When adapting a pretrained LLM to domain-specific course material, engineers weigh fine-tuning against Retrieval-Augmented Generation (RAG). Supervised Fine-...
+
+[TF-IDF] (top-3, query latency: 1.63 ms)
+------------------------------------------------------------------------------
+  #1 | doc_13_probabilistic_retrieval_bm25.txt | score=0.3770
+       Title  : Probabilistic Lexical Retrieval with Okapi BM25
+       Preview: Okapi BM25 is an industry-standard probabilistic ranking function that improves substantially over raw TF-IDF for full-text search. Rather than letting term...
+  #2 | doc_14_sentence_transformers_biencoders.txt | score=0.0403
+       Title  : Sentence Transformers and Bi-Encoder Semantic Search
+       Preview: Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-p...
+  #3 | doc_12_lexical_retrieval_tfidf.txt | score=0.0328
+       Title  : Sparse Lexical Retrieval with TF-IDF
+       Preview: TF-IDF (Term Frequency–Inverse Document Frequency) is a classic bag-of-words statistical weighting scheme for keyword-based information retrieval. Term Frequ...
+
+[BM25] (top-3, query latency: 0.15 ms)
+------------------------------------------------------------------------------
+  #1 | doc_13_probabilistic_retrieval_bm25.txt | score=22.7733
+       Title  : Probabilistic Lexical Retrieval with Okapi BM25
+       Preview: Okapi BM25 is an industry-standard probabilistic ranking function that improves substantially over raw TF-IDF for full-text search. Rather than letting term...
+  #2 | doc_14_sentence_transformers_biencoders.txt | score=3.3582
+       Title  : Sentence Transformers and Bi-Encoder Semantic Search
+       Preview: Sentence Transformers adapt pretrained Transformer encoders using Siamese or bi-encoder architectures trained with contrastive learning on massive sentence-p...
+  #3 | doc_12_lexical_retrieval_tfidf.txt | score=1.8896
+       Title  : Sparse Lexical Retrieval with TF-IDF
+       Preview: TF-IDF (Term Frequency–Inverse Document Frequency) is a classic bag-of-words statistical weighting scheme for keyword-based information retrieval. Term Frequ...
+
+Top-1 Summary: Sentence Transformers: doc_13_probabilistic_retrieval_bm25.txt | TF-IDF: doc_13_probabilistic_retrieval_bm25.txt | BM25: doc_13_probabilistic_retrieval_bm25.txt
+
+
+--- INTERACTIVE CLI TEST ---
+Loaded 18 course documents from corpus/
+Initializing retrievers (dense model: sentence-transformers/all-MiniLM-L6-v2)...
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6848.87it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Ready!
+  - Sentence Transformers  index/load time: 2193.8 ms
+  - TF-IDF                 index/load time: 21.0 ms
+  - BM25                   index/load time: 2.1 ms
+
+Enter a course-material question (or type 'exit' / press Enter to quit):
+
+Query> 
+==============================================================================
+QUERY: How does temperature scaling affect token probabilities?
+==============================================================================
+
+[Sentence Transformers] (top-2, query latency: 17.32 ms)
+------------------------------------------------------------------------------
+  #1 | doc_05_autoregressive_decoding.txt | score=0.3827
+       Title  : Autoregressive Generation and Decoding Strategies
+       Preview: Autoregressive language models generate text one token at a time, conditioning each prediction on all previously generated tokens. At each step, the final hi...
+  #2 | doc_04_token_economics_budgets.txt | score=0.3028
+       Title  : Token Economics, API Pricing, and Rate-Limit Budgeting
+       Preview: Commercial LLM APIs bill separately for input tokens (system instructions, retrieved context, and user prompts) and output tokens (model-generated completion...
+
+[TF-IDF] (top-2, query latency: 2.34 ms)
+------------------------------------------------------------------------------
+  #1 | doc_05_autoregressive_decoding.txt | score=0.1717
+       Title  : Autoregressive Generation and Decoding Strategies
+       Preview: Autoregressive language models generate text one token at a time, conditioning each prediction on all previously generated tokens. At each step, the final hi...
+  #2 | doc_11_prompt_engineering_evaluation.txt | score=0.0299
+       Title  : Golden Question Sets and Automated Prompt Evaluation
+       Preview: Evaluating generative models reliably requires a reproducible benchmark rather than ad-hoc manual testing. A golden question set pairs curated prompts with r...
+
+[BM25] (top-2, query latency: 0.32 ms)
+------------------------------------------------------------------------------
+  #1 | doc_05_autoregressive_decoding.txt | score=8.6786
+       Title  : Autoregressive Generation and Decoding Strategies
+       Preview: Autoregressive language models generate text one token at a time, conditioning each prediction on all previously generated tokens. At each step, the final hi...
+  #2 | doc_11_prompt_engineering_evaluation.txt | score=2.6452
+       Title  : Golden Question Sets and Automated Prompt Evaluation
+       Preview: Evaluating generative models reliably requires a reproducible benchmark rather than ad-hoc manual testing. A golden question set pairs curated prompts with r...
+
+Top-1 Summary: Sentence Transformers: doc_05_autoregressive_decoding.txt | TF-IDF: doc_05_autoregressive_decoding.txt | BM25: doc_05_autoregressive_decoding.txt
+
+Query> Exiting.

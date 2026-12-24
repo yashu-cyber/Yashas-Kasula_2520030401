@@ -1,0 +1,7 @@
+Title: Information Retrieval Evaluation Metrics
+Course Module: Week 13 — Precision@K, Recall@K, and Mean Reciprocal Rank (MRR)
+
+Evaluating retrieval systems requires rank-aware metrics over a labeled query set with ground-truth relevant document IDs:
+- Precision@K measures the fraction of the top-K retrieved documents that are actually relevant: (relevant items in top K) / K. When a query has only 1 relevant document, the maximum possible Precision@3 is 1/3 (0.333), so Precision@K should always be interpreted alongside the number of relevant documents per query.
+- Recall@K measures the fraction of all relevant documents for a query that appear within the top-K results: (relevant items in top K) / (total relevant items). High Recall@3 or Recall@5 is critical for RAG pipelines so the generator sees the required source passage.
+- Mean Reciprocal Rank (MRR) averages 1 / rank_first across all queries, where rank_first is the 1-based position of the first relevant document. MRR rewards systems that place the correct answer at rank 1 (1.0) over rank 2 (0.5) or rank 3 (0.333).

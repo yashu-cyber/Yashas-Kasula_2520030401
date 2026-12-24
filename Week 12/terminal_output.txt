@@ -1,0 +1,55 @@
+Matplotlib is building the font cache; this may take a moment.
+========================================================================
+WEEK 12 GENERATION BENCHMARK (v0.2 CANDIDATE EVALUATION)
+========================================================================
+Model        : openai-community/gpt2
+Device       : cpu
+Prompts      : 12
+Configs      : 8
+Seeds        : [42, 101, 2026]
+Max Tokens   : 60
+Loading model...
+W1224 08:46:23.202000 19711 .venv/lib/python3.14/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 6860.41it/s]
+Model loaded successfully.
+
+--- Running config: greedy (Greedy Decoding) ---
+Completed 36/288 runs.
+--- Running config: temp_0.3 (Temperature (T=0.3)) ---
+Completed 72/288 runs.
+--- Running config: temp_0.7 (Temperature (T=0.7)) ---
+Completed 108/288 runs.
+--- Running config: temp_1.2 (Temperature (T=1.2)) ---
+Completed 144/288 runs.
+--- Running config: top_k_40 (Top-K (K=40, T=1.0)) ---
+Completed 180/288 runs.
+--- Running config: top_p_0.9 (Top-P (P=0.9, T=1.0)) ---
+Completed 216/288 runs.
+--- Running config: combo_t0.7_k50_p0.9 (Combo (T=0.7, K=50, P=0.9)) ---
+Completed 252/288 runs.
+--- Running config: combo_t0.7_k50_p0.9_rp1.15 (Combo+RP (T=0.7, K=50, P=0.9, RP=1.15)) ---
+Completed 288/288 runs.
+
+--- Verifying Fixed-Seed Reproducibility (seed=42 repeat check) ---
+findfont: Failed to find font weight medium for DejaVu Sans, now using 400.
+
+========================================================================
+BENCHMARK SUMMARY (ACTUAL MEASURED RESULTS)
+========================================================================
+               config_name  quality_score_mean  relevance_score_mean  non_repetition_score_mean  trigram_rep_rate_mean  loop_rate_pct  inter_seed_diversity_mean  latency_ms_mean  reproducibility_pct
+                    greedy             39.4867               11.2725                    28.5100                 0.4338       100.0000                     0.0000        1237.5197                100.0
+                  temp_0.3             44.6481               10.1125                    44.9764                 0.2926        88.8889                     0.9144        1400.9600                100.0
+                  temp_0.7             59.9706                9.3358                    89.2489                 0.0324        22.2222                     0.9771        1463.8239                100.0
+                  temp_1.2             60.7983                3.4650                    99.9075                 0.0000         0.0000                     0.9997        1205.9250                100.0
+                  top_k_40             62.1253               12.7383                    91.5150                 0.0185        19.4444                     0.9873        1392.2806                100.0
+                 top_p_0.9             62.3753                7.9825                    97.6661                 0.0034         5.5556                     0.9943        1617.2289                100.0
+       combo_t0.7_k50_p0.9             54.6822               10.7503                    72.5203                 0.1123        52.7778                     0.9682        1532.9547                100.0
+combo_t0.7_k50_p0.9_rp1.15             61.5939                6.1231                   100.0000                 0.0000         0.0000                     0.9883        1348.2639                100.0
+
+Saved:
+  - /Users/yashaskasula/Documents/GEN AI EXPERIMENTS/Week 12/results/raw_results.csv
+  - /Users/yashaskasula/Documents/GEN AI EXPERIMENTS/Week 12/results/summary.csv
+  - /Users/yashaskasula/Documents/GEN AI EXPERIMENTS/Week 12/results/category_summary.csv
+  - /Users/yashaskasula/Documents/GEN AI EXPERIMENTS/Week 12/results/reproducibility_check.csv
+  - /Users/yashaskasula/Documents/GEN AI EXPERIMENTS/Week 12/outputs/sample_generations.md
+  - /Users/yashaskasula/Documents/GEN AI EXPERIMENTS/Week 12/results/charts/*.png

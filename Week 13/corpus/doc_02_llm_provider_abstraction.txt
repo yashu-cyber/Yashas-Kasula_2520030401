@@ -1,0 +1,8 @@
+Title: Unified LLM Provider Abstraction and Telemetry Logging
+Course Module: Week 2 & Week 3 — Multi-Provider Clients and Monitoring
+
+Modern generative AI applications often switch between cloud APIs (such as Google Gemini) and local inference runtimes (such as Ollama) without rewriting application logic. A clean provider abstraction defines a shared base interface—for example, an LLMClient wrapping a provider's generate method—so callers remain decoupled from vendor-specific SDKs and authentication headers.
+
+In production and lab monitoring pipelines, every prompt and completion can be logged centrally alongside latency, token counts, and model identifiers using structured stores like MongoDB. Instrumenting the client layer rather than individual scripts ensures uniform observability across experiments.
+
+Environment configuration files (.env) isolate API keys and endpoint URLs from source code. By standardizing request handling, error retries, and telemetry schemas, teams can benchmark cost and response quality consistently across local and remote backends.

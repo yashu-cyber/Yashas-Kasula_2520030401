@@ -1,0 +1,119 @@
+[
+  {
+    "id": "Q01",
+    "category": "exact_keyword",
+    "query": "Okapi BM25 k1 saturation and document length normalization b",
+    "relevant_docs": ["doc_13_probabilistic_retrieval_bm25.txt"],
+    "notes": "Tests exact technical terminology for BM25 hyperparameters."
+  },
+  {
+    "id": "Q02",
+    "category": "exact_keyword",
+    "query": "Byte Pair Encoding WordPiece SentencePiece subword tokenization",
+    "relevant_docs": ["doc_03_tokenization_subwords.txt"],
+    "notes": "Tests exact algorithm names from Week 4 tokenizer comparison."
+  },
+  {
+    "id": "Q03",
+    "category": "exact_keyword",
+    "query": "RPM TPM rate limits and daily monthly budget safety margin",
+    "relevant_docs": ["doc_04_token_economics_budgets.txt"],
+    "notes": "Tests exact acronyms and formulas from Week 5 TokenEconomics."
+  },
+  {
+    "id": "Q04",
+    "category": "exact_keyword",
+    "query": "Scaled dot-product attention Q K V causal mask sqrt d_k",
+    "relevant_docs": ["doc_08_scaled_dot_product_attention.txt"],
+    "notes": "Tests exact math notation from Week 8 attention implementation."
+  },
+  {
+    "id": "Q05",
+    "category": "exact_keyword",
+    "query": "Precision@K Recall@K and Mean Reciprocal Rank MRR",
+    "relevant_docs": ["doc_16_retrieval_evaluation_metrics.txt"],
+    "notes": "Tests exact IR metric names."
+  },
+  {
+    "id": "Q06",
+    "category": "semantic_paraphrase",
+    "query": "How do language models break unfamiliar words into smaller pieces across different scripts?",
+    "relevant_docs": ["doc_03_tokenization_subwords.txt"],
+    "notes": "Conceptual paraphrase without mentioning BPE, WordPiece, SentencePiece, or tokenization."
+  },
+  {
+    "id": "Q07",
+    "category": "semantic_paraphrase",
+    "query": "Why do Transformers put unusually high focus on the opening token even when it lacks meaning?",
+    "relevant_docs": ["doc_09_attention_mechanisms_bert_gpt2.txt"],
+    "notes": "Paraphrase of attention sinks without mentioning 'attention sink', '[CLS]', or '<|endoftext|>'."
+  },
+  {
+    "id": "Q08",
+    "category": "semantic_paraphrase",
+    "query": "How can we prevent an AI assistant from inventing false facts by feeding it verified notes at answer time?",
+    "relevant_docs": ["doc_15_rag_architecture.txt"],
+    "notes": "Paraphrase of RAG and hallucinations without using 'RAG', 'retrieval', or 'hallucination'."
+  },
+  {
+    "id": "Q09",
+    "category": "semantic_paraphrase",
+    "query": "How do neural networks tell word order apart when processing all inputs simultaneously?",
+    "relevant_docs": ["doc_07_positional_encodings.txt"],
+    "notes": "Paraphrase of positional encodings / RoPE without using 'positional', 'sinusoidal', or 'RoPE'."
+  },
+  {
+    "id": "Q10",
+    "category": "semantic_paraphrase",
+    "query": "What compromises arise when executing open-weights AI on a student laptop with 16 GB RAM instead of cloud GPUs?",
+    "relevant_docs": ["doc_01_local_llm_deployment.txt"],
+    "notes": "Paraphrase of local LLM deployment and quantization trade-offs."
+  },
+  {
+    "id": "Q11",
+    "category": "semantic_paraphrase",
+    "query": "Why does keyword matching fail when a student searches using synonyms instead of exact lecture wording?",
+    "relevant_docs": ["doc_12_lexical_retrieval_tfidf.txt"],
+    "notes": "Conceptual query about vocabulary mismatch in sparse TF-IDF retrieval."
+  },
+  {
+    "id": "Q12",
+    "category": "multi_document",
+    "query": "Comparing bidirectional encoder models like BERT with causal decoder models like GPT-2",
+    "relevant_docs": [
+      "doc_09_attention_mechanisms_bert_gpt2.txt",
+      "doc_10_transformer_architectures.txt"
+    ],
+    "notes": "Spans Week 9 attention patterns and Week 10 model families."
+  },
+  {
+    "id": "Q13",
+    "category": "multi_document",
+    "query": "How dense vector representations are created by neural bi-encoders and compared with cosine similarity",
+    "relevant_docs": [
+      "doc_06_embeddings_vector_space.txt",
+      "doc_14_sentence_transformers_biencoders.txt"
+    ],
+    "notes": "Spans general dense embeddings/cosine similarity and Sentence Transformer bi-encoders."
+  },
+  {
+    "id": "Q14",
+    "category": "multi_document",
+    "query": "Using deterministic zero-temperature decoding and golden sets to benchmark LLM answers",
+    "relevant_docs": [
+      "doc_05_autoregressive_decoding.txt",
+      "doc_11_prompt_engineering_evaluation.txt"
+    ],
+    "notes": "Spans decoding strategies and automated golden set evaluation."
+  },
+  {
+    "id": "Q15",
+    "category": "multi_document",
+    "query": "Managing API costs, token billing, and choosing between cloud endpoints and local models",
+    "relevant_docs": [
+      "doc_01_local_llm_deployment.txt",
+      "doc_04_token_economics_budgets.txt"
+    ],
+    "notes": "Spans local deployment cost benefits and cloud token economics."
+  }
+]

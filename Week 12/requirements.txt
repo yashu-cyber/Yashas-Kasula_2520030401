@@ -1,0 +1,9 @@
+torch
+transformers
+pandas
+matplotlib
+numpy
+scikit-learn
+fastapi
+uvicorn
+pydantic
