@@ -1,0 +1,31 @@
+=== 14. Ingestion ===
+chunk size  20: 17 chunks
+chunk size  40: 8 chunks
+chunk size  80: 8 chunks
+
+=== 15. HNSW recall vs latency ===
+
+Exact search: 2.03 ms/query
+ef_search  recall@10  ms/query
+       10      0.129      0.36
+       50      0.426      0.58
+      100      0.602      1.44
+      200      0.818      1.17
+      400      0.942      1.99
+
+=== 16. Retrieval evaluation ===
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7783.46it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+ size   k  HitRate@k   MRR@k
+   20   1      0.917   0.917
+   20   3      1.000   0.958
+   20   5      1.000   0.958
+   40   1      0.917   0.917
+   40   3      1.000   0.944
+   40   5      1.000   0.944
+   80   1      0.917   0.917
+   80   3      1.000   0.944
+   80   5      1.000   0.944
+
+Best: chunk size = 20, k = 3  (Hit Rate = 1.000, MRR = 0.958)

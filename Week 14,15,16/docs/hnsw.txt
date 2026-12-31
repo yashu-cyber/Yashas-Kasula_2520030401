@@ -1,0 +1,1 @@
+HNSW stands for Hierarchical Navigable Small World. It is a graph based index with several layers. The parameter M controls the number of links per node. A larger ef search value improves recall but increases query latency.

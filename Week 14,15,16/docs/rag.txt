@@ -1,0 +1,1 @@
+Retrieval augmented generation combines a retriever with a large language model. Relevant chunks are fetched and added to the prompt. This reduces hallucination and lets the model answer from private data.

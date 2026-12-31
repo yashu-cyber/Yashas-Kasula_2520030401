@@ -1,0 +1,1 @@
+The transformer architecture was introduced in 2017. Self attention lets every token look at every other token. Multi head attention learns different kinds of relationships in parallel.

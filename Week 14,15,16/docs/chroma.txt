@@ -1,0 +1,1 @@
+Chroma is an open source vector database for AI applications. It stores embeddings together with documents and metadata. Chroma uses an HNSW index for approximate nearest neighbour search.

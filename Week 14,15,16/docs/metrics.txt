@@ -1,0 +1,1 @@
+Hit rate is the fraction of queries with at least one relevant result in the top k. Mean reciprocal rank averages the inverse rank of the first relevant result.

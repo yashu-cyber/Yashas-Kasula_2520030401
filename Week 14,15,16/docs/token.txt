@@ -1,0 +1,1 @@
+Tokenization splits text into smaller units called tokens. Byte pair encoding merges the most frequent symbol pairs. Subword tokens help models handle rare words.

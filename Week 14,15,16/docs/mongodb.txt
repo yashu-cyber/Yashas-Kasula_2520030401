@@ -1,0 +1,1 @@
+MongoDB is a document oriented NoSQL database. It stores records as BSON documents inside collections. MongoDB scales horizontally using sharding. Replica sets provide high availability through automatic failover.
